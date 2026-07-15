@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard - Zomba Assemblies of God{% endblock %}
+
+{% block content %}
+<div class="analytics-container">
+    <div class="analytics-header">
+        <h2><i class="fas fa-chart-bar"></i> Voting Analytics Dashboard</h2>
+        <p>Real-time vote counts and leading nominees per category</p>
+    </div>
+
+    <div class="analytics-summary">
+        <div class="summary-card">
+            <i class="fas fa-poll"></i>
+            <div class="summary-info">
+                <span class="summary-number">{{ analytics | length }}</span>
+                <span class="summary-label">Categories</span>
+            </div>
+        </div>
+        <div class="summary-card">
+            <i class="fas fa-vote-yea"></i>
+            <div class="summary-info">
+                {% set total_votes = [] %}
+                {% for cat_id, cat_data in analytics.items() %}
+                    {% for nom in cat_data.nominees %}
+                        {% if total_votes.append(nom.votes) %}{% endif %}
+                    {% endfor %}
+                {% endfor %}
+                <span class="summary-number">{{ total_votes | sum }}</span>
+                <span class="summary-label">Total Votes</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        {% for cat_id, cat_data in analytics.items() %}
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>{{ cat_data.name }}</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chart_{{ cat_id }}"></canvas>
+                </div>
+                <div class="chart-footer">
+                    {% set leading = cat_data.nominees | sort(attribute='votes', reverse=true) | first %}
+                    {% if leading and leading.votes > 0 %}
+                        <p class="leading-nominee">
+                            <i class="fas fa-trophy"></i> Leading: <strong>{{ leading.name }}</strong> ({{ leading.votes }} votes)
+                        </p>
+                    {% else %}
+                        <p class="no-votes">No votes yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="data-table-section">
+        <h3><i class="fas fa-table"></i> Detailed Vote Counts</h3>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Nominee</th>
+                        <th>Votes</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat_id, cat_data in analytics.items() %}
+                        {% set cat_total = cat_data.nominees | map(attribute='votes') | sum %}
+                        {% for nom in cat_data.nominees | sort(attribute='votes', reverse=true) %}
+                            <tr>
+                                <td>{{ cat_data.name }}</td>
+                                <td>{{ nom.name }}</td>
+                                <td><span class="vote-count">{{ nom.votes }}</span></td>
+                                <td>
+                                    {% if cat_total > 0 %}
+                                        {{ ((nom.votes / cat_total) * 100) | round(1) }}%
+                                    {% else %}
+                                        0%
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const analyticsData = {{ analytics | tojson }};
+
+Object.keys(analyticsData).forEach(function(catId) {
+    const catData = analyticsData[catId];
+    const ctx = document.getElementById('chart_' + catId);
+    
+    if (ctx) {
+        const labels = catData.nominees.map(n => n.name);
+        const data = catData.nominees.map(n => n.votes);
+        const colors = [
+            '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336',
+            '#00BCD4', '#FFEB3B', '#795548', '#607D8B', '#E91E63'
+        ];
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Votes',
+                    data: data,
+                    backgroundColor: colors.slice(0, labels.length),
+                    borderColor: colors.slice(0, labels.length),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

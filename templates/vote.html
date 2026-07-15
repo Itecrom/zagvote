@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Cast Your Vote - Zomba Assemblies of God{% endblock %}
+
+{% block content %}
+<div class="voting-container">
+    <div class="voting-header">
+        <h2><i class="fas fa-vote-yea"></i> Cast Your Vote</h2>
+        <p>Select one nominee per category. Your vote matters!</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('submit_vote') }}" id="voteForm">
+        {% for category in categories %}
+            {% set nominees = get_nominees_by_category(category.id) %}
+            <div class="category-card">
+                <div class="category-header">
+                    <h3>{{ category.name }}</h3>
+                    {% if category.description %}
+                        <p class="category-desc">{{ category.description }}</p>
+                    {% endif %}
+                </div>
+                <div class="nominees-grid">
+                    {% for nominee in nominees %}
+                        <div class="nominee-option">
+                            <input type="radio" 
+                                   name="category_{{ category.id }}" 
+                                   id="nominee_{{ category.id }}_{{ nominee.id }}" 
+                                   value="{{ nominee.id }}"
+                                   required>
+                            <label for="nominee_{{ category.id }}_{{ nominee.id }}" class="nominee-label">
+                                <div class="nominee-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span class="nominee-name">{{ nominee.name }}</span>
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="voting-actions">
+            <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Submit All Votes
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('voteForm').addEventListener('submit', function(e) {
+    const form = e.target;
+    const categories = {{ categories | tojson }};
+    let allSelected = true;
+    
+    categories.forEach(function(cat) {
+        const selected = form.querySelector('input[name="category_' + cat.id + '"]:checked');
+        if (!selected) {
+            allSelected = false;
+        }
+    });
+    
+    if (!allSelected) {
+        e.preventDefault();
+        alert('Please select a nominee for each category before submitting.');
+    }
+});
+</script>
+{% endblock %}

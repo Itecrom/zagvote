@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Already Voted - Zomba Assemblies of God{% endblock %}
+
+{% block content %}
+<div class="card already-voted-card">
+    <div class="card-header text-center">
+        <div class="already-voted-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <h2>You Have Already Voted</h2>
+        <p class="subtitle">Thank you for your participation</p>
+    </div>
+    <div class="card-body text-center">
+        <div class="info-message">
+            <p><i class="fas fa-user"></i> <strong>{{ voter_name }}</strong></p>
+            <p>Our records show that you have already cast your vote in all categories.</p>
+            <p>Each voter is allowed to vote only once. Please wait for the official results to be announced at the end of the voting period.</p>
+        </div>
+        <div class="already-voted-actions">
+            <a href="{{ url_for('logout') }}" class="btn btn-primary">
+                <i class="fas fa-sign-out-alt"></i> Exit Voting App
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

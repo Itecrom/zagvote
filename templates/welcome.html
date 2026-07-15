@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Zomba Assemblies of God{% endblock %}
+
+{% block content %}
+<div class="card welcome-card">
+    <div class="card-header text-center">
+        <div class="welcome-icon">
+            <i class="fas fa-user-check"></i>
+        </div>
+        <h2>Welcome, {{ voter_name }}!</h2>
+        <p class="subtitle">You are eligible to vote</p>
+    </div>
+    <div class="card-body">
+        <div class="verification-info">
+            <div class="info-item">
+                <span class="info-label">Verified Phone:</span>
+                <span class="info-value masked-phone">{{ masked_phone }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Status:</span>
+                <span class="info-value status-eligible">
+                    <i class="fas fa-check-circle"></i> Eligible to Vote
+                </span>
+            </div>
+        </div>
+        <div class="instructions">
+            <h3><i class="fas fa-list-ol"></i> Voting Instructions</h3>
+            <ul>
+                <li>You will be presented with different categories</li>
+                <li>Select <strong>one nominee</strong> per category</li>
+                <li>You can only vote <strong>once</strong> in each category</li>
+                <li>Once submitted, votes cannot be changed</li>
+            </ul>
+        </div>
+    </div>
+    <div class="card-footer text-center">
+        <a href="{{ url_for('vote') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-vote-yea"></i> Proceed to Voting
+        </a>
+    </div>
+</div>
+{% endblock %}
