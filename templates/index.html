@@ -3,7 +3,7 @@
 {% block title %}Voter Login - Zomba Assemblies of God{% endblock %}
 
 {% block content %}
-<div class="card login-card">
+<div class="card login-card animate-fade-in-scale">
     <div class="card-header">
         <h2><i class="fas fa-vote-yea"></i> Voter Authentication</h2>
         <p>Enter your phone number to verify your eligibility to vote</p>
@@ -25,4 +25,10 @@
         <p><i class="fas fa-info-circle"></i> Your phone number will be masked for privacy (e.g., 099xxxx91)</p>
     </div>
 </div>
+
+<style>
+.flash-error {
+    animation: shake 0.5s ease;
+}
+</style>
 {% endblock %}

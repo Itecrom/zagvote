@@ -3,7 +3,10 @@
 {% block title %}Analytics Access - Zomba Assemblies of God{% endblock %}
 
 {% block content %}
-<div class="card login-card">
+<a href="{{ url_for('index') }}" class="btn btn-back">
+    <i class="fas fa-arrow-left"></i> Back to Voting
+</a>
+<div class="card login-card animate-fade-in-scale">
     <div class="card-header">
         <h2><i class="fas fa-lock"></i> Analytics Dashboard Access</h2>
         <p>This area is restricted. Please enter the password to continue.</p>

@@ -3,16 +3,16 @@
 {% block title %}Welcome - Zomba Assemblies of God{% endblock %}
 
 {% block content %}
-<div class="card welcome-card">
+<div class="card welcome-card animate-bounce-in">
     <div class="card-header text-center">
-        <div class="welcome-icon">
+        <div class="welcome-icon animate-float">
             <i class="fas fa-user-check"></i>
         </div>
         <h2>Welcome, {{ voter_name }}!</h2>
         <p class="subtitle">You are eligible to vote</p>
     </div>
     <div class="card-body">
-        <div class="verification-info">
+        <div class="verification-info animate-fade-in-up">
             <div class="info-item">
                 <span class="info-label">Verified Phone:</span>
                 <span class="info-value masked-phone">{{ masked_phone }}</span>
@@ -24,7 +24,7 @@
                 </span>
             </div>
         </div>
-        <div class="instructions">
+        <div class="instructions animate-fade-in-up" style="animation-delay: 0.2s;">
             <h3><i class="fas fa-list-ol"></i> Voting Instructions</h3>
             <ul>
                 <li>You will be presented with different categories</li>
@@ -35,7 +35,7 @@
         </div>
     </div>
     <div class="card-footer text-center">
-        <a href="{{ url_for('vote') }}" class="btn btn-primary btn-lg">
+        <a href="{{ url_for('vote') }}" class="btn btn-primary btn-lg animate-fade-in-up" style="animation-delay: 0.3s;">
             <i class="fas fa-vote-yea"></i> Proceed to Voting
         </a>
     </div>

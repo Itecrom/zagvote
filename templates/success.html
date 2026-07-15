@@ -3,22 +3,22 @@
 {% block title %}Thank You - Zomba Assemblies of God{% endblock %}
 
 {% block content %}
-<div class="card success-card">
+<div class="card success-card animate-bounce-in">
     <div class="card-header text-center">
-        <div class="success-icon">
+        <div class="success-icon animate-float">
             <i class="fas fa-check-circle"></i>
         </div>
         <h2>Thank You for Voting!</h2>
         <p class="subtitle">Your vote has been successfully recorded</p>
     </div>
     <div class="card-body text-center">
-        <div class="success-message">
+        <div class="success-message animate-fade-in-up">
             <p><i class="fas fa-heart"></i> Thank you, <strong>{{ voter_name }}</strong>!</p>
             <p>Your participation in the Praise Team Nominations is greatly appreciated.</p>
             <p>Please wait for the official results to be announced.</p>
         </div>
         <div class="success-actions">
-            <a href="{{ url_for('logout') }}" class="btn btn-primary">
+            <a href="{{ url_for('logout') }}" class="btn btn-primary animate-fade-in-up" style="animation-delay: 0.2s;">
                 <i class="fas fa-sign-out-alt"></i> Exit Voting App
             </a>
         </div>

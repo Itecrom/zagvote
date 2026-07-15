@@ -5,6 +5,9 @@
 {% block content %}
 <div class="analytics-container">
     <div class="analytics-header">
+        <a href="{{ url_for('index') }}" class="btn btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Voting
+        </a>
         <h2><i class="fas fa-chart-bar"></i> Voting Analytics Dashboard</h2>
         <p>Real-time vote counts and leading nominees per category</p>
     </div>
@@ -34,6 +37,8 @@
 
     <div class="charts-grid">
         {% for cat_id, cat_data in analytics.items() %}
+            {% set sorted_nominees = cat_data.nominees | sort(attribute='votes', reverse=true) %}
+            {% set leading = sorted_nominees | first %}
             <div class="chart-card">
                 <div class="chart-header">
                     <h3>{{ cat_data.name }}</h3>
@@ -42,13 +47,12 @@
                     <canvas id="chart_{{ cat_id }}"></canvas>
                 </div>
                 <div class="chart-footer">
-                    {% set leading = cat_data.nominees | sort(attribute='votes', reverse=true) | first %}
                     {% if leading and leading.votes > 0 %}
                         <p class="leading-nominee">
-                            <i class="fas fa-trophy"></i> Leading: <strong>{{ leading.name }}</strong> ({{ leading.votes }} votes)
+                            <i class="fas fa-trophy"></i> Leading: <strong>{{ leading.name }}</strong> with {{ leading.votes }} vote{{ 's' if leading.votes != 1 else '' }}
                         </p>
                     {% else %}
-                        <p class="no-votes">No votes yet</p>
+                        <p class="no-votes">No votes yet in this category</p>
                     {% endif %}
                 </div>
             </div>
@@ -56,23 +60,28 @@
     </div>
 
     <div class="data-table-section">
-        <h3><i class="fas fa-table"></i> Detailed Vote Counts</h3>
+        <h3><i class="fas fa-table"></i> Detailed Vote Counts by Category</h3>
         <div class="table-responsive">
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Category</th>
-                        <th>Nominee</th>
-                        <th>Votes</th>
-                        <th>Percentage</th>
+                        <th style="width: 25%;">Category</th>
+                        <th style="width: 40%;">Nominee</th>
+                        <th style="width: 20%;">Votes</th>
+                        <th style="width: 15%;">Percentage</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for cat_id, cat_data in analytics.items() %}
                         {% set cat_total = cat_data.nominees | map(attribute='votes') | sum %}
-                        {% for nom in cat_data.nominees | sort(attribute='votes', reverse=true) %}
+                        {% set sorted_nominees = cat_data.nominees | sort(attribute='votes', reverse=true) %}
+                        {% for nom in sorted_nominees %}
                             <tr>
-                                <td>{{ cat_data.name }}</td>
+                                {% if loop.first %}
+                                    <td rowspan="{{ sorted_nominees | length }}" class="category-cell">
+                                        <strong>{{ cat_data.name }}</strong>
+                                    </td>
+                                {% endif %}
                                 <td>{{ nom.name }}</td>
                                 <td><span class="vote-count">{{ nom.votes }}</span></td>
                                 <td>
@@ -101,8 +110,9 @@ Object.keys(analyticsData).forEach(function(catId) {
     const ctx = document.getElementById('chart_' + catId);
     
     if (ctx) {
-        const labels = catData.nominees.map(n => n.name);
-        const data = catData.nominees.map(n => n.votes);
+        const sortedNominees = catData.nominees.slice().sort((a, b) => b.votes - a.votes);
+        const labels = sortedNominees.map(n => n.name);
+        const data = sortedNominees.map(n => n.votes);
         const colors = [
             '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336',
             '#00BCD4', '#FFEB3B', '#795548', '#607D8B', '#E91E63'
@@ -123,13 +133,14 @@ Object.keys(analyticsData).forEach(function(catId) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                indexAxis: 'y',
                 plugins: {
                     legend: {
                         display: false
                     }
                 },
                 scales: {
-                    y: {
+                    x: {
                         beginAtZero: true,
                         ticks: {
                             stepSize: 1

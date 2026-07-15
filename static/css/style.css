@@ -1,3 +1,42 @@
+/* ===== Data Table Category Cell ===== */
+.category-cell {
+    background: linear-gradient(135deg, #f8fafc 0%, #f0f2f5 100%);
+    vertical-align: middle;
+    text-align: center;
+    border-right: 2px solid var(--border-color);
+}
+
+.category-cell strong {
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    writing-mode: horizontal-tb;
+}
+
+/* ===== Back Button ===== */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.btn-back:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
 /* ===== CSS Variables & Reset ===== */
 :root {
     --primary-color: #1a5f2a;
@@ -9,7 +48,7 @@
     --text-dark: #1a1a2e;
     --text-light: #4a4a5a;
     --text-muted: #6a6a7a;
-    --bg-light: #f8f9fa;
+    --bg-light: #f5f7fa;
     --bg-white: #ffffff;
     --border-color: #e0e0e0;
     --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
@@ -19,6 +58,61 @@
     --radius-md: 12px;
     --radius-lg: 16px;
     --transition: all 0.3s ease;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-fade-in-scale {
+    animation: fadeInScale 0.5s ease forwards;
+}
+
+.animate-bounce-in {
+    animation: bounceIn 0.6s ease forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
 }
 
 * {
@@ -36,9 +130,9 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -48,7 +142,7 @@ body {
 .header {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
     color: white;
-    padding: 24px 0;
+    padding: 20px 0;
     box-shadow: var(--shadow-md);
     position: sticky;
     top: 0;
@@ -59,11 +153,14 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
     border-radius: var(--radius-sm);
     background: white;
@@ -71,13 +168,13 @@ body {
 }
 
 .header-text h1 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 700;
     margin-bottom: 2px;
 }
 
 .subtitle {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     opacity: 0.9;
     font-weight: 400;
 }
@@ -85,7 +182,7 @@ body {
 /* ===== Main Content ===== */
 .main-content {
     flex: 1;
-    padding: 40px 0;
+    padding: 32px 0;
 }
 
 /* ===== Flash Messages ===== */
@@ -370,7 +467,7 @@ body {
 
 /* ===== Voting Container ===== */
 .voting-container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -423,7 +520,7 @@ body {
 
 .nominees-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 12px;
     padding: 20px 24px;
 }
@@ -568,7 +665,7 @@ body {
 
 /* ===== Analytics ===== */
 .analytics-container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
@@ -633,7 +730,7 @@ body {
 /* ===== Charts Grid ===== */
 .charts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
     gap: 24px;
     margin-bottom: 40px;
 }
@@ -771,9 +868,30 @@ body {
 }
 
 /* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .logo-container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .charts-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     .container {
         padding: 0 16px;
+    }
+
+    .logo-container {
+        padding: 0 16px;
+        gap: 12px;
     }
 
     .header {
@@ -781,20 +899,20 @@ body {
     }
 
     .logo {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
     }
 
     .header-text h1 {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 
     .subtitle {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
     }
 
     .main-content {
-        padding: 24px 0;
+        padding: 20px 0;
     }
 
     .card-header {
@@ -819,7 +937,7 @@ body {
     }
 
     .analytics-summary {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .voting-header h2 {
@@ -829,6 +947,12 @@ body {
     .btn-lg {
         padding: 14px 24px;
         font-size: 1rem;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
     }
 }
 
@@ -857,6 +981,18 @@ body {
 
     .nominee-name {
         font-size: 0.9rem;
+    }
+
+    .analytics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-number {
+        font-size: 1.5rem;
     }
 }
 

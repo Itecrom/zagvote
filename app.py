@@ -1,7 +1,7 @@
 import sqlite3
 import os
 import re
-from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
+from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, send_from_directory
 from functools import wraps
 
 app = Flask(__name__)
@@ -353,7 +353,14 @@ def analytics():
     if not session.get('analytics_authenticated'):
         return redirect(url_for('analytics_login'))
     data = get_analytics_data()
-    return render_template('analytics.html', analytics=data)
+    # Convert to plain dicts for JSON serialization in template
+    analytics_plain = {}
+    for cat_id, cat_data in data.items():
+        analytics_plain[cat_id] = {
+            'name': cat_data['name'],
+            'nominees': [dict(nom) for nom in cat_data['nominees']]
+        }
+    return render_template('analytics.html', analytics=analytics_plain)
 
 @app.route('/analytics_login', methods=['GET', 'POST'])
 def analytics_login():
@@ -372,6 +379,11 @@ def api_analytics():
         return jsonify({'error': 'Unauthorized'}), 401
     data = get_analytics_data()
     return jsonify(data)
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(os.path.join(app.root_path, 'static', 'images'),
+                               'logo.png', mimetype='image/png')
 
 @app.route('/logout')
 def logout():
