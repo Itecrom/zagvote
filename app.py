@@ -287,7 +287,19 @@ def vote():
         return redirect(url_for('already_voted'))
     
     categories = get_categories()
-    return render_template('vote.html', categories=categories)
+    categories_with_nominees = []
+    for cat in categories:
+        nominees = get_nominees_by_category(cat['id'])
+        nominees_list = [dict(nom) for nom in nominees]
+        categories_with_nominees.append({
+            'id': cat['id'],
+            'name': cat['name'],
+            'description': cat['description'],
+            'nominees': nominees_list
+        })
+    # Convert to plain dicts for JSON serialization in template
+    categories_plain = [dict(cat) for cat in categories_with_nominees]
+    return render_template('vote.html', categories=categories_with_nominees, categories_plain=categories_plain)
 
 @app.route('/submit_vote', methods=['POST'])
 def submit_vote():
@@ -338,11 +350,26 @@ def already_voted():
 
 @app.route('/analytics')
 def analytics():
+    if not session.get('analytics_authenticated'):
+        return redirect(url_for('analytics_login'))
     data = get_analytics_data()
     return render_template('analytics.html', analytics=data)
 
+@app.route('/analytics_login', methods=['GET', 'POST'])
+def analytics_login():
+    if request.method == 'POST':
+        password = request.form.get('password', '').strip()
+        if password == 'zag2024':
+            session['analytics_authenticated'] = True
+            return redirect(url_for('analytics'))
+        else:
+            flash('Incorrect password. Access denied.', 'error')
+    return render_template('analytics_login.html')
+
 @app.route('/api/analytics')
 def api_analytics():
+    if not session.get('analytics_authenticated'):
+        return jsonify({'error': 'Unauthorized'}), 401
     data = get_analytics_data()
     return jsonify(data)
 

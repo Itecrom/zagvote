@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Access - Zomba Assemblies of God{% endblock %}
+
+{% block content %}
+<div class="card login-card">
+    <div class="card-header">
+        <h2><i class="fas fa-lock"></i> Analytics Dashboard Access</h2>
+        <p>This area is restricted. Please enter the password to continue.</p>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('analytics_login') }}" class="login-form">
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter access password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-sign-in-alt"></i> Access Dashboard
+            </button>
+        </form>
+    </div>
+    <div class="card-footer">
+        <p><i class="fas fa-info-circle"></i> Authorized personnel only</p>
+    </div>
+</div>
+{% endblock %}

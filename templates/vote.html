@@ -11,7 +11,6 @@
 
     <form method="POST" action="{{ url_for('submit_vote') }}" id="voteForm">
         {% for category in categories %}
-            {% set nominees = get_nominees_by_category(category.id) %}
             <div class="category-card">
                 <div class="category-header">
                     <h3>{{ category.name }}</h3>
@@ -20,7 +19,7 @@
                     {% endif %}
                 </div>
                 <div class="nominees-grid">
-                    {% for nominee in nominees %}
+                    {% for nominee in category.nominees %}
                         <div class="nominee-option">
                             <input type="radio" 
                                    name="category_{{ category.id }}" 
@@ -52,7 +51,7 @@
 <script>
 document.getElementById('voteForm').addEventListener('submit', function(e) {
     const form = e.target;
-    const categories = {{ categories | tojson }};
+    const categories = {{ categories_plain | tojson }};
     let allSelected = true;
     
     categories.forEach(function(cat) {
